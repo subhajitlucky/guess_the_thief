@@ -35,5 +35,8 @@
   "allowScripts": {
     "workerd@1.20260926.1": true,
     "esbuild@0.28.1": true
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }
