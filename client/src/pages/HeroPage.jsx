@@ -3,7 +3,7 @@ import Icon from '../components/icons/Icon.jsx'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import '../styles/HeroPage.css'
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { UserGroupIcon, ClockIcon, LightBulbIcon, TrophyIcon, ShieldCheckIcon, StarIcon } from '@heroicons/react/24/outline'
 import { PlayIcon, ArrowRightIcon } from '@heroicons/react/24/solid'
 
@@ -100,7 +100,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
         <div className="hero-content-container">
           <div className="hero-content">
             {/* Main Title */}
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
@@ -110,10 +110,10 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
                 <br />
                 <span className="title-gradient-2">Thief</span>
               </h1>
-            </motion.div>
+            </Motion.div>
 
             {/* Subtitle */}
-            <motion.p
+            <Motion.p
               className="subtitle"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -121,16 +121,16 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
             >
               The ultimate social deduction game. <Icon name="mask" /> Outsmart your friends, uncover secrets, and
               claim victory in this thrilling 4-player multiplayer experience.
-            </motion.p>
+            </Motion.p>
 
             {/* CTA Buttons */}
-            <motion.div
+            <Motion.div
               className="cta-buttons"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <motion.button
+              <Motion.button
                 onClick={handlePlayClick}
                 className="cta-button-play"
                 whileHover={{ scale: 1.05 }}
@@ -139,22 +139,22 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
                 <PlayIcon className="icon-sm" />
                 <span>{username ? 'Continue Playing' : 'Start Playing'}</span>
                 <ArrowRightIcon className="icon-xs arrow-icon" />
-              </motion.button>
+              </Motion.button>
 
               {username && (
-                <motion.div
+                <Motion.div
                   className="welcome-message"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.6 }}
                 >
                   Welcome back, <span className="username-text">{username}</span>! 
-                </motion.div>
+                </Motion.div>
               )}
-            </motion.div>
+            </Motion.div>
 
             {/* Stats */}
-            <motion.div
+            <Motion.div
               className="stats-grid"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -171,7 +171,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
                   <div className="stat-label">{stat.label}</div>
                 </div>
               ))}
-            </motion.div>
+            </Motion.div>
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
       {/* Roles Section */}
       <div className="roles-section">
         <div className="section-container">
-          <motion.div
+          <Motion.div
             className="section-header"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -192,11 +192,11 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
             <p className="section-subtitle">
               Each role has unique abilities and scoring opportunities. Master them all!
             </p>
-          </motion.div>
+          </Motion.div>
 
           <div className="roles-grid">
             {roles.map((role, index) => (
-              <motion.div
+              <Motion.div
                 key={role.name}
                 className="role-card"
                 initial={{ opacity: 0, y: 20 }}
@@ -211,7 +211,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
                   <div className={`role-points ${role.name.toLowerCase()}`}>{role.points}</div>
                   <p className="role-description">{role.description}</p>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </div>
@@ -220,7 +220,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
       {/* Features Section */}
       <div className="features-section">
         <div className="section-container">
-          <motion.div
+          <Motion.div
             className="section-header"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -233,13 +233,13 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
             <p className="section-subtitle">
               Built with modern technology for the ultimate gaming experience
             </p>
-          </motion.div>
+          </Motion.div>
 
           <div className="features-grid">
             {features.map((feature, index) => {
               const Icon = feature.icon
               return (
-                <motion.div
+                <Motion.div
                   key={index}
                   className="feature-card"
                   initial={{ opacity: 0, y: 20 }}
@@ -251,7 +251,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
                   <Icon className="feature-icon" />
                   <h3 className="feature-title">{feature.title}</h3>
                   <p className="feature-description">{feature.description}</p>
-                </motion.div>
+                </Motion.div>
               )
             })}
           </div>
@@ -262,7 +262,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
       {!username && (
         <div id="username-section" className="username-section">
           <div className="username-container">
-            <motion.div
+            <Motion.div
               className="username-card"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -287,7 +287,7 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
                   />
                 </div>
 
-                <motion.button
+                <Motion.button
                   type="submit"
                   disabled={isSubmitting || !usernameInput.trim()}
                   className="cta-button-form"
@@ -296,9 +296,9 @@ function HeroPage({ username, onUsernameSubmit, isSubmitting, setIsSubmitting })
                 >
                   <PlayIcon className="icon-sm" />
                   <span>{isSubmitting ? 'Setting up...' : 'Start Playing'}</span>
-                </motion.button>
+                </Motion.button>
               </form>
-            </motion.div>
+            </Motion.div>
           </div>
         </div>
       )}

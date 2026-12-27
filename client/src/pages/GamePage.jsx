@@ -25,7 +25,7 @@ function GamePage({ socket, username }) {
   const [players, setPlayers] = useState([]);
   const [gameState, setGameState] = useState(null);
   const [gameMessage, setGameMessage] = useState('');
-  const [roomCode, setRoomCode] = useState(location.state?.roomCode || '');
+  const [roomCode] = useState(location.state?.roomCode || '');
   const [finalScores, setFinalScores] = useState(null);
   const [chatMessages, setChatMessages] = useState([]);
 

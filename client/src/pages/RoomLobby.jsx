@@ -38,7 +38,7 @@ function RoomLobby({ socket, username }) {
     })
 
     // Listen for game start
-    socket.on('game-started', (data) => {
+    socket.on('game-started', () => {
       console.log('Game started!')
       navigate('/game', { state: { roomCode } })
     })
